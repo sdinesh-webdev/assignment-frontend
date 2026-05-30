@@ -7,6 +7,7 @@ function App() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -21,9 +22,12 @@ function App() {
     const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
 
     try {
+      const body: Record<string, string> = { email, password };
+      if (!isLogin && name.trim()) body.name = name.trim();
+
       const response = await fetchWithAuth(endpoint, {
         method: 'POST',
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(body),
       });
 
       setMessage(response.message);
@@ -80,6 +84,20 @@ function App() {
         <div className="auth-subtitle">{isLogin ? 'Sign in to continue to your workspace.' : 'Get started for free — no credit card required.'}</div>
 
         <form onSubmit={handleSubmit}>
+          {!isLogin && (
+            <div className="form-group">
+              <label htmlFor="name">Full name</label>
+              <input
+                id="name"
+                type="text"
+                placeholder="Jane Doe"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+          )}
+
           <div className="form-group">
             <label htmlFor="email">Email address</label>
             <input
@@ -114,7 +132,7 @@ function App() {
 
         <div className="auth-footer">
           {isLogin ? "Don't have an account? " : 'Already have an account? '}
-          <button type="button" onClick={() => { setIsLogin(!isLogin); setError(null); setMessage(null); }}>
+          <button type="button" onClick={() => { setIsLogin(!isLogin); setError(null); setMessage(null); setName(''); }}>
             {isLogin ? 'Sign up' : 'Sign in'}
           </button>
         </div>
