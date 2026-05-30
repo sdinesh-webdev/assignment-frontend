@@ -64,20 +64,28 @@ function App() {
   }
 
   return (
-    <div className="auth-container">
+    <div className="auth-wrapper">
       <div className="auth-card">
-        <div className="auth-header">
-          <h2>{isLogin ? 'Sign In' : 'Create Account'}</h2>
-          <p>{isLogin ? 'Welcome back! Please enter your details.' : 'Join us today! It only takes a minute.'}</p>
+        <div className="auth-logo">
+          <div className="auth-logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <div className="auth-logo-text">TaskFlow</div>
+            <div className="auth-logo-sub">Task Management System</div>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="auth-form">
+        <div className="auth-title">{isLogin ? 'Welcome back' : 'Create account'}</div>
+        <div className="auth-subtitle">{isLogin ? 'Sign in to continue to your workspace.' : 'Get started for free — no credit card required.'}</div>
+
+        <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Email address</label>
             <input
               id="email"
               type="email"
-              placeholder="Enter your email"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -96,29 +104,19 @@ function App() {
             />
           </div>
 
-          {error && <div className="auth-alert error">{error}</div>}
-          {message && <div className="auth-alert success">{message}</div>}
+          {error && <div className="alert alert-error">{error}</div>}
+          {message && !user && <div className="alert alert-success">{message}</div>}
 
-          <button type="submit" className="auth-button" disabled={loading}>
-            {loading ? 'Processing...' : isLogin ? 'Sign In' : 'Sign Up'}
+          <button type="submit" className="btn btn-primary" disabled={loading}>
+            {loading ? 'Please wait...' : isLogin ? 'Sign in' : 'Create account'}
           </button>
         </form>
 
         <div className="auth-footer">
-          <p>
-            {isLogin ? "Don't have an account? " : "Already have an account? "}
-            <button
-              type="button"
-              className="toggle-button"
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setError(null);
-                setMessage(null);
-              }}
-            >
-              {isLogin ? 'Sign up' : 'Sign in'}
-            </button>
-          </p>
+          {isLogin ? "Don't have an account? " : 'Already have an account? '}
+          <button type="button" onClick={() => { setIsLogin(!isLogin); setError(null); setMessage(null); }}>
+            {isLogin ? 'Sign up' : 'Sign in'}
+          </button>
         </div>
       </div>
     </div>
